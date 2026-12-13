@@ -14,7 +14,7 @@ Open [http://localhost:8000](http://localhost:8000). Projects are saved in your 
 
 ## Publish on GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` publishes the static site whenever a commit reaches `main`, or when manually started from the Actions tab. In the repository's **Settings → Pages**, choose **GitHub Actions** as the build and deployment source. After the first successful deployment, GitHub Pages will show the public site URL in the workflow run and Pages settings.
+The workflow in `.github/workflows/pages.yml` publishes the static site whenever a commit reaches `main`, or when manually started from the Actions tab. On its first run, it also attempts to enable GitHub Pages. After a successful deployment, GitHub Pages shows the public site URL in the workflow run and Pages settings.
 
 ## Build and run a program
 
