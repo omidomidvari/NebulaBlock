@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090d18">
+    <title>NebulaBlock — build for NebulaVM</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="NebulaBlock home">
+        <span class="brand-mark">N</span>
+        <span>Nebula<span class="brand-light">Block</span><small>VISUAL VM BUILDER</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="save-state" id="save-state"><i></i> Saved in this browser</span>
+        <button class="button button-quiet" id="reset-button" type="button">New project</button>
+        <button class="button button-primary" id="run-button" type="button"><span aria-hidden="true">▶</span> Run program</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR FIRST VM PROGRAM</div>
+          <h1>Make your ideas <span>move.</span></h1>
+          <p>Snap together instructions. NebulaBlock turns them into a real NebulaVM program.</p>
+        </div>
+        <div class="project-name"><span class="project-icon">▤</span><span><small>PROJECT</small><strong>My first program</strong></span></div>
+      </section>
+
+      <section class="builder" aria-label="NebulaBlock visual program builder">
+        <aside class="panel library-panel">
+          <div class="panel-heading">
+            <div><h2>Block library</h2><p>Choose an instruction to add</p></div>
+            <span class="count-pill">18</span>
+          </div>
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="block-search" type="search" placeholder="Find a block..." aria-label="Find a block"></label>
+          <div id="library-list" class="library-list"></div>
+          <div class="help-card"><span class="help-icon">✦</span><div><strong>New to this?</strong><p>Start with “Load a number”, add it to another, then save the result.</p></div></div>
+        </aside>
+
+        <section class="panel workspace-panel">
+          <div class="workspace-heading">
+            <div><h2>Your program <span id="block-count" class="count-pill">5</span></h2><p>Blocks run from top to bottom</p></div>
+            <div class="workspace-actions"><button class="text-button" id="clear-button" type="button">Clear all</button><button class="icon-button" id="add-button" type="button" aria-label="Add a block">＋</button></div>
+          </div>
+          <div id="workspace" class="workspace" aria-label="Program blocks"></div>
+          <div class="workspace-foot"><span><span class="tip-icon">↕</span> Drag blocks to change their order</span><button class="text-button" id="add-first-button" type="button">＋ Add a block</button></div>
+        </section>
+
+        <aside class="panel output-panel">
+          <div class="output-heading">
+            <div><h2>What your VM sees</h2><p>Your blocks, translated</p></div>
+            <span class="live-badge"><i></i> LIVE</span>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Program output">
+            <button class="tab active" id="assembly-tab" role="tab" aria-selected="true" type="button">Assembly</button>
+            <button class="tab" id="binary-tab" role="tab" aria-selected="false" type="button">Bytes <span id="byte-count">10</span></button>
+          </div>
+          <pre class="code-view" id="code-view" aria-live="polite"></pre>
+          <div class="run-result" id="run-result">
+            <div class="result-placeholder"><span>◉</span><div><strong>Ready when you are</strong><p>Run your program to see what happens.</p></div></div>
+          </div>
+          <div class="registers" aria-label="VM registers">
+            <div><span>REGISTER A</span><strong id="register-a">00</strong></div>
+            <div><span>REGISTER B</span><strong id="register-b">00</strong></div>
+            <div><span>PROGRAM COUNTER</span><strong id="register-pc">00</strong></div>
+            <div><span>ZERO FLAG</span><strong id="register-zf">0</strong></div>
+          </div>
+          <p class="vm-note"><span>⌘</span> Runs on a simulated 8-bit NebulaVM · 256 bytes of memory</p>
+        </aside>
+      </section>
+      <footer>Built for curious minds <span>✦</span> Powered by NebulaVM</footer>
+    </main>
+    <script defer src="app.js"></script>
+  </body>
+</html>
